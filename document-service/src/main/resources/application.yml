@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: document-service
+  data:
+    cassandra:
+      keyspace-name: collab
+      contact-points: localhost
+      port: 9042
+      local-datacenter: datacenter1
+      schema-action: create_if_not_exists
+
+aws:
+  s3:
+    endpoint: http://localhost:4566
+    region: us-east-1
+    bucket: collab-documents
+    access-key: test
+    secret-key: test
+  cdn:
+    url: http://localhost:4566/collab-documents # Using LocalStack S3 URL as CDN for dev
+
+logging:
+  level:
+    root: INFO
+    com.collab: DEBUG

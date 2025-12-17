@@ -1,0 +1,32 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: editing-service
+  data:
+    cassandra:
+      keyspace-name: collab
+      contact-points: localhost
+      port: 9042
+      local-datacenter: datacenter1
+      schema-action: create_if_not_exists
+  kafka:
+    bootstrap-servers: 127.0.0.1:9094
+    consumer:
+      group-id: editing-group
+      auto-offset-reset: latest
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+collaboration:
+  sync:
+    force-reload-threshold: 1000
+
+logging:
+  level:
+    root: INFO
+    com.collab: DEBUG
+    org.springframework.web.socket: DEBUG
+    org.springframework.messaging: DEBUG

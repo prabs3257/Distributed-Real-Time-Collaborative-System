@@ -1,0 +1,34 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: sync-service
+  data:
+    cassandra:
+      keyspace-name: collab
+      contact-points: localhost
+      port: 9042
+      local-datacenter: datacenter1
+  kafka:
+    bootstrap-servers: 127.0.0.1:9094
+    consumer:
+      group-id: sync-workers
+      auto-offset-reset: latest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+
+aws:
+  s3:
+    endpoint: http://localhost:4566
+    region: us-east-1
+    bucket: collab-documents
+    access-key: test
+    secret-key: test
+
+logging:
+  level:
+    root: INFO
+    com.collab: DEBUG
